@@ -1,0 +1,45 @@
+2026-11-19 21:14:01,021 [INFO] pipeline: [1/7] Load dữ liệu...
+2026-11-19 21:14:01,039 [INFO] pipeline:       200 khách hàng, cột: ['customer_id', 'gender', 'age', 'annual_income', 'spending_score']
+2026-11-19 21:14:01,039 [INFO] pipeline: [2/7] Khám phá dữ liệu (EDA)...
+2026-11-19 21:14:01,063 [INFO] pipeline:       shape=(200, 5), missing=0, số dòng trùng=0
+2026-11-19 21:14:01,070 [INFO] pipeline:         column  n_outliers  lower_bound  upper_bound   iqr
+           age           0       -1.625       79.375 20.25
+ annual_income           2      -13.250      132.750 36.50
+spending_score           0      -22.625      130.375 38.25
+2026-11-19 21:14:03,739 [INFO] pipeline:       Đã lưu biểu đồ EDA vào reports/figures/customer/
+2026-11-19 21:14:03,739 [INFO] pipeline: [3/7] Tiền xử lý + scale (method=standard)...
+2026-11-19 21:14:03,754 [INFO] pipeline: Lưu dữ liệu đã xử lý 'customers_processed': shape=(200, 9), cột=['customer_id', 'gender', 'age', 'annual_income', 'spending_score', 'gender_code', 'age_scaled', 'annual_income_scaled', 'spending_score_scaled'] -> data/processing\customers_processed.npz, data/processing\customers_processed.csv
+2026-11-19 21:14:03,754 [INFO] pipeline:       X shape=(200, 3); lưu data xử lý: data/processing\customers_processed.npz và data/processing\customers_processed.csv
+2026-11-19 21:14:03,754 [INFO] pipeline: [4/7] Phân cụm: K-means + DBSCAN + Agglomerative qua lưới tham số...
+2026-11-19 21:14:04,141 [INFO] pipeline:       tổng 66 cấu hình
+2026-11-19 21:14:04,141 [INFO] pipeline: [5/7] Tính metric (silhouette, Davies-Bouldin)...
+2026-11-19 21:14:04,207 [INFO] pipeline:       Top 10 cấu hình theo silhouette:
+2026-11-19 21:14:04,209 [INFO] pipeline:  result_index   algo                                                                  params  n_clusters  n_noise  silhouette  davies_bouldin    inertia
+           17 dbscan                                          {'eps': 0.4, 'min_samples': 8}           3      145    0.678151        0.462417        NaN
+            9 dbscan                                          {'eps': 0.2, 'min_samples': 3}          11      161    0.645880        0.438919        NaN
+           16 dbscan                                          {'eps': 0.4, 'min_samples': 5}           6       98    0.519023        0.779564        NaN
+           13 dbscan                                          {'eps': 0.3, 'min_samples': 5}          10      134    0.514353        0.656899        NaN
+           20 dbscan                                          {'eps': 0.5, 'min_samples': 8}           5       92    0.504565        0.631043        NaN
+           19 dbscan                                          {'eps': 0.5, 'min_samples': 5}           6       60    0.481715        0.638575        NaN
+           23 dbscan                                          {'eps': 0.6, 'min_samples': 8}           4       52    0.473590        0.762124        NaN
+           12 dbscan                                          {'eps': 0.3, 'min_samples': 3}          12      103    0.464513        0.737595        NaN
+           15 dbscan                                          {'eps': 0.4, 'min_samples': 3}          10       59    0.442575        0.695576        NaN
+            4 kmeans {'n_clusters': 6, 'init': 'kmeans++', 'n_init': 10, 'random_state': 42}           6        0    0.427428        0.827743 133.868334
+2026-11-19 21:14:04,224 [INFO] pipeline:       Best overall: dbscan {'eps': 0.4, 'min_samples': 8} | K=3 | silhouette=0.6782 | DB=0.4624
+2026-11-19 21:14:04,224 [INFO] pipeline: [6/7] Lưu model vào save_models/customer/...
+2026-11-19 21:14:04,227 [INFO] pipeline: Lưu model đã train StandardScalerScratch (khóa: ['__class__', 'mean_', 'std_']) -> save_models/customer/scaler_standard.npz
+2026-11-19 21:14:04,229 [INFO] pipeline: Lưu model đã train DBSCANScratch (khóa: ['__class__', 'core_labels_', 'core_points_', 'core_sample_indices_', 'eps', 'labels_', 'min_samples', 'n_clusters_', 'n_noise_']) -> save_models/customer/dbscan_best.npz
+2026-11-19 21:14:04,229 [INFO] pipeline:       save_models/customer/dbscan_best.npz  (K=3, silhouette=0.6782)
+2026-11-19 21:14:04,232 [INFO] pipeline: Lưu model đã train KMeansScratch (khóa: ['__class__', 'centroids_', 'inertia_', 'inertia_history_', 'init', 'labels_', 'max_iters', 'n_clusters', 'n_init', 'n_iter_', 'random_state', 'tol']) -> save_models/customer/kmeans_best.npz
+2026-11-19 21:14:04,232 [INFO] pipeline:       save_models/customer/kmeans_best.npz  (K=6, silhouette=0.4274)
+2026-11-19 21:14:04,234 [INFO] pipeline: Lưu model đã train AgglomerativeScratch (khóa: ['__class__', 'cluster_centers_', 'labels_', 'linkage', 'linkage_matrix_', 'n_clusters', 'n_leaves_']) -> save_models/customer/agglomerative_best.npz
+2026-11-19 21:14:04,234 [INFO] pipeline:       save_models/customer/agglomerative_best.npz  (K=6, silhouette=0.4201)
+2026-11-19 21:14:04,234 [INFO] pipeline: [7/7] Trực quan hóa + lưu kết quả cụm...
+2026-11-19 21:14:05,419 [INFO] pipeline:       Profile từng cụm (model tốt nhất):
+2026-11-19 21:14:05,420 [INFO] pipeline:          n_customers  mean_age  mean_annual_income  mean_spending_score  pct_female
+cluster                                                                            
+0                 20     21.80               57.85                51.30        0.50
+1                 14     48.14               57.57                46.71        0.64
+2                 21     31.86               77.14                81.90        0.67
+2026-11-19 21:14:05,420 [INFO] pipeline:       Đã lưu reports/results/customers_with_clusters.csv và reports/results/metrics_table.csv
+2026-11-19 21:14:05,420 [INFO] pipeline: Xong phần A.

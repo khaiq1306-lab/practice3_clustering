@@ -1,0 +1,7 @@
+# Cấm scikit-learn, scipy, scikit-image, opencv. Mọi thuật toán tự viết bằng NumPy.
+numpy
+pandas
+matplotlib
+seaborn
+Pillow
+pytest

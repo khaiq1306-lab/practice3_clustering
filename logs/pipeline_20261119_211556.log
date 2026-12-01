@@ -1,0 +1,19 @@
+2026-11-19 21:15:56,761 [INFO] pipeline: [1/5] Load và resize ảnh...
+2026-11-19 21:15:56,786 [INFO] pipeline:       data/images/sample.jpg -> kích thước sau resize: 200x133 (N=26600 pixel)
+2026-11-19 21:15:56,786 [INFO] pipeline: [2/5] Chuyển color space RGB + flatten + lưu data/processing...
+2026-11-19 21:15:56,857 [INFO] pipeline: Lưu dữ liệu đã xử lý 'image_sample_RGB': shape=(26600, 5), cột=['row', 'col', 'R', 'G', 'B'] -> data/processing\image_sample_RGB.npz, data/processing\image_sample_RGB.csv
+2026-11-19 21:15:56,858 [INFO] pipeline:       lưu data/processing\image_sample_RGB.npz và data/processing\image_sample_RGB.csv
+2026-11-19 21:15:56,858 [INFO] pipeline: [3/5] Phân đoạn với K=5 (RGB)...
+2026-11-19 21:15:56,937 [INFO] pipeline:       hội tụ sau 3 vòng, inertia=15786886.58, thời gian 0.08s
+2026-11-19 21:15:57,113 [INFO] pipeline: [4/5] Chạy nhiều K trong [2, 3, 5, 8] (segment_multiple_k) và lưu model...
+2026-11-19 21:15:57,490 [INFO] pipeline:       tổng thời gian 0.38s cho 4 giá trị K
+2026-11-19 21:15:57,491 [INFO] pipeline:       K=2: n_iter=7, inertia=108570000.55
+2026-11-19 21:15:57,494 [INFO] pipeline: Lưu model đã train KMeansScratch (khóa: ['__class__', 'centroids_', 'inertia_', 'inertia_history_', 'init', 'labels_', 'max_iters', 'n_clusters', 'n_init', 'n_iter_', 'random_state', 'tol']) -> save_models/image_seg/kmeans_k2_RGB.npz
+2026-11-19 21:15:57,494 [INFO] pipeline:       K=3: n_iter=15, inertia=60647394.50
+2026-11-19 21:15:57,496 [INFO] pipeline: Lưu model đã train KMeansScratch (khóa: ['__class__', 'centroids_', 'inertia_', 'inertia_history_', 'init', 'labels_', 'max_iters', 'n_clusters', 'n_init', 'n_iter_', 'random_state', 'tol']) -> save_models/image_seg/kmeans_k3_RGB.npz
+2026-11-19 21:15:57,496 [INFO] pipeline:       K=5: n_iter=3, inertia=15786886.58
+2026-11-19 21:15:57,498 [INFO] pipeline: Lưu model đã train KMeansScratch (khóa: ['__class__', 'centroids_', 'inertia_', 'inertia_history_', 'init', 'labels_', 'max_iters', 'n_clusters', 'n_init', 'n_iter_', 'random_state', 'tol']) -> save_models/image_seg/kmeans_k5_RGB.npz
+2026-11-19 21:15:57,498 [INFO] pipeline:       K=8: n_iter=7, inertia=2790618.88
+2026-11-19 21:15:57,500 [INFO] pipeline: Lưu model đã train KMeansScratch (khóa: ['__class__', 'centroids_', 'inertia_', 'inertia_history_', 'init', 'labels_', 'max_iters', 'n_clusters', 'n_init', 'n_iter_', 'random_state', 'tol']) -> save_models/image_seg/kmeans_k8_RGB.npz
+2026-11-19 21:15:57,865 [INFO] pipeline:       Đã lưu biểu đồ vào reports/figures/image_seg/ và model vào save_models/image_seg/
+2026-11-19 21:15:57,865 [INFO] pipeline: Xong phần B.
